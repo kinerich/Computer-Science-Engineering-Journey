@@ -60,6 +60,21 @@ void deleteLast(struct Node **head) {
    free(curr);
 
 }
+
+void insertEnd(struct Node **head, int value) {
+    struct Node *curr = *head;
+
+    while(curr->next != NULL) {
+        curr = curr->next;
+    }
+
+    struct Node *newNode = malloc(sizeof(struct Node));
+    newNode->data = value; 
+    newNode->next = NULL;
+    curr->next = newNode; 
+
+
+}
 int main() {
     struct Node * head = malloc(sizeof(struct Node));
 
@@ -87,6 +102,7 @@ int main() {
     insertBeginning(&head, 300);
     deleteBeginning(&head);
     deleteLast(&head);
+    insertEnd(&head, 500);
 
     struct Node *current = head;
     while(current != NULL) {
