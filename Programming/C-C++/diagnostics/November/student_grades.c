@@ -56,7 +56,7 @@ void lowest(Student *student_info, int studentCapacity) {
     printf("Student #%d\n NAME : %s\nGrades : %.2f\nID : %d\n",StudentID + 1, student_info[StudentID].NAME,student_info[StudentID].GRADE,student_info[StudentID].ID );
 }
 int main() {
-    
+    int newsize; 
     int studentCapacity;
 
     printf("Enter Class Size : ");
@@ -91,6 +91,20 @@ int main() {
     printf("The total Grade average of the student is : %.2f\n", StudentAverage);
     highest(student_info,studentCapacity);
     lowest(student_info,studentCapacity);
+
+    printf("Enter new class Size : ");
+
+
+    Student *temp = realloc(student_info, (studentCapacity + newsize) * sizeof(Student));
+    if(temp == NULL) {
+        printf("realloc failed\n");
+        free(student_info);
+        return 1;
+    }
+
+
+
+    student_info = temp;
     if(student_info == NULL) return 1;
 
     free(student_info);
