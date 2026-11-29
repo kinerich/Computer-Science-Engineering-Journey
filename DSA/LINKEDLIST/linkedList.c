@@ -31,7 +31,33 @@ void deleteBeginning(struct Node **head) {
     *head = (*head)->next;
 
     free(tempsave);
+}
 
+void deleteLast(struct Node **head) {
+
+    if(*head == NULL) {
+        printf("List Empty\n");
+        return;
+    }
+
+    
+    struct Node *curr = *head;
+    struct Node *prev = NULL;
+
+
+    if((*head)->next == NULL) {
+        free(*head);
+        *head = NULL;
+        return;
+    }
+
+   while(curr->next != NULL) {
+       prev = curr;
+        curr = curr->next;
+   } 
+
+   prev->next = NULL;
+   free(curr);
 
 }
 int main() {
@@ -60,6 +86,7 @@ int main() {
 
     insertBeginning(&head, 300);
     deleteBeginning(&head);
+    deleteLast(&head);
 
     struct Node *current = head;
     while(current != NULL) {
