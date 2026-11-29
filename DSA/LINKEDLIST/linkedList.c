@@ -21,6 +21,19 @@ void insertBeginning(struct Node **head, int value) {
     *head = newNode;
 
 }
+
+void deleteBeginning(struct Node **head) {
+    if(*head == NULL) {
+        printf("Cannot delete empty node");
+    }
+
+    struct Node *tempsave = *head;
+    *head = (*head)->next;
+
+    free(tempsave);
+
+
+}
 int main() {
     struct Node * head = malloc(sizeof(struct Node));
 
@@ -46,6 +59,7 @@ int main() {
 
 
     insertBeginning(&head, 300);
+    deleteBeginning(&head);
 
     struct Node *current = head;
     while(current != NULL) {
