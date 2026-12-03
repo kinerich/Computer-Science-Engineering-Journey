@@ -1,26 +1,35 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 int main() {
-      int arr[] = {4, 2, 7, 2, 4, 4, 9, 7, 2, 2};
+  int size = 10;
+  int *lists = malloc(size * sizeof(int));
+  printf("Enter lists : ");
 
-      int size = sizeof(arr) / sizeof(int);
-      int occurence = 0;
-      int frequencyNumber = 0;
+  int frequentNumber;
+  int frequenctCount;
 
-      int frequencyTable[10] = {0};
+  int hashtable[10] = {0};
+    
+  for(int i = 0; i < size; i++) {
+      printf("#%d -> ", i);
+      scanf("%d", &lists[i]);
+  }
 
-      for(int i = 0; i < size; i++) {
-          frequencyTable[arr[i]]++;
+  for(int i = 0; i < size; i++) {
+      hashtable[lists[i]]++;
+  }
+
+  for(int i = 0; i < size; i++) {
+      if(hashtable[i] > frequenctCount) {
+          frequenctCount = hashtable[i];
+          frequentNumber = i;
       }
+  }
 
-      for(int i = 0; i < size; i++) {
-          if(frequencyTable[i] > occurence) {
-              frequencyNumber = i;
-              occurence = frequencyTable[i]; 
-          }
-      
+  printf("Most frequent number -> %d\n",frequentNumber);
+  printf("Most frequent count -> %d\n", frequenctCount);
 
-      }
-    printf("Most frequent: %d\n", frequencyNumber);
-    printf("Occurrences: %d\n", occurence);
+  free(lists);
+  lists = NULL;
 }
