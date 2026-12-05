@@ -25,6 +25,7 @@ table *hashset = calloc(t_size, sizeof(table));
 if(result == NULL || hashset == NULL) {
     free(result);
     free(hashset);
+    *returnSize = 0;
     return NULL;
 }
     *returnSize = 0;
