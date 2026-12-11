@@ -8,4 +8,6 @@ typedef struct {
     
 } process;
 
+int read_proc(int pid, process *PROCESS);
+
 #endif
